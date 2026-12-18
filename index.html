@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прогноз погоды</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="weather.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <h1>Прогноз погоды</h1>
+  <p id="reason" role="status"></p>
+  <form id="search">
+    <label for="city">Название города</label>
+    <div class="field">
+      <input id="city" type="text" maxlength="90" autocomplete="off"
+             role="combobox" aria-controls="results" aria-expanded="false"
+             aria-autocomplete="list" aria-describedby="hint">
+      <button>Добавить</button>
+      <button id="locate" type="button">Определить местоположение</button>
+    </div>
+    <div id="hint" role="status"></div>
+    <ul id="results" role="listbox" aria-label="Найденные города" hidden></ul>
+  </form>
+
+  <p id="warning" role="alert"></p>
+  <div id="saved" hidden>
+    <label for="places">Мои города</label>
+    <div class="field">
+      <select id="places" size="3"></select>
+      <button id="remove">Удалить</button>
+      <button id="refresh">Обновить</button>
+    </div>
+  </div>
+
+  <main id="current" hidden>
+    <h2 id="name"></h2>
+    <p id="status" role="status"></p>
+    <div id="forecast" hidden>
+      <div id="local"></div>
+      <p>Сейчас <b id="degrees"></b>, <span id="condition"></span>.
+        Ощущается как <span id="feels"></span>.</p>
+      <p>Ветер <span id="speed"></span>, влажность <span id="humidity"></span>,
+        закат в <span id="sunsetTime"></span>.</p>
+      <table>
+        <caption>Прогноз на 5 дней</caption>
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Погода</th>
+            <th>Мин.</th>
+            <th>Макс.</th>
+            <th>Осадки</th>
+          </tr>
+        </thead>
+        <tbody id="days"></tbody>
+      </table>
+      <p id="updated"></p>
+    </div>
+  </main>
+
+  <footer>
+    <a href="https://open-meteo.com/">Open-Meteo</a>,
+    <a href="https://www.geonames.org/">GeoNames</a>
+  </footer>
+</body>
+</html>
